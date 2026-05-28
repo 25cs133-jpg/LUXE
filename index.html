@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE — Premium Product Catalog</title>
+  <meta name="description" content="Discover the finest curated products with LUXE — a premium e-commerce experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+ 
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+ 
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">LUXE</div>
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+      <div class="loader-text">Curating excellence...</div>
+    </div>
+  </div>
+ 
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" data-route="home">LUXE</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active" data-route="home">Home</a></li>
+        <li><a href="#catalog" class="nav-link" data-route="catalog">Catalog</a></li>
+        <li><a href="#featured" class="nav-link" data-route="featured">Featured</a></li>
+        <li><a href="#about" class="nav-link" data-route="about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-search-btn" id="searchToggle" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="nav-cart-btn" id="cartToggle" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="nav-mobile" id="navMobile">
+      <a href="#home" class="nav-mobile-link" data-route="home">Home</a>
+      <a href="#catalog" class="nav-mobile-link" data-route="catalog">Catalog</a>
+      <a href="#featured" class="nav-mobile-link" data-route="featured">Featured</a>
+      <a href="#about" class="nav-mobile-link" data-route="about">About</a>
+    </div>
+  </nav>
+ 
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-close" id="searchClose">✕</button>
+    <div class="search-inner">
+      <p class="search-label">SEARCH COLLECTION</p>
+      <input type="text" class="search-input" id="searchInput" placeholder="Type a product name..." autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+ 
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-close-btn" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛍️</div>
+        <p>Your cart is empty</p>
+        <small>Add something extraordinary</small>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn-checkout">Proceed to Checkout</button>
+    </div>
+  </aside>
+ 
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="app">
+ 
+    <!-- HOME PAGE -->
+    <section class="page page-home active" id="page-home">
+ 
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg">
+          <div class="hero-orb hero-orb-1"></div>
+          <div class="hero-orb hero-orb-2"></div>
+          <div class="hero-orb hero-orb-3"></div>
+          <div class="hero-grid"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">✦ New Collection 2025</div>
+          <h1 class="hero-title">
+            <span class="hero-title-line">Crafted for</span>
+            <span class="hero-title-line italic">Distinction</span>
+          </h1>
+          <p class="hero-sub">Where luxury meets purpose. Every product tells a story of meticulous craftsmanship and timeless design.</p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn-primary" data-route="catalog">Explore Collection</a>
+            <a href="#featured" class="btn-ghost" data-route="featured">View Featured</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="stat-number" data-count="1200">0</span><span class="stat-label">Products</span></div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="stat-number" data-count="98">0</span><span class="stat-label">% Satisfaction</span></div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="stat-number" data-count="45">0</span><span class="stat-label">Countries</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hero-product-card hpc-1">
+              <div class="hpc-img" style="background: linear-gradient(135deg,#f5c842,#e8860e)">
+                <span class="hpc-emoji">⌚</span>
+              </div>
+              <div class="hpc-info"><strong>Apex Watch</strong><span>$2,400</span></div>
+            </div>
+            <div class="hero-product-card hpc-2">
+              <div class="hpc-img" style="background: linear-gradient(135deg,#8b5cf6,#ec4899)">
+                <span class="hpc-emoji">👜</span>
+              </div>
+              <div class="hpc-info"><strong>Aria Bag</strong><span>$890</span></div>
+            </div>
+            <div class="hero-product-card hpc-3">
+              <div class="hpc-img" style="background: linear-gradient(135deg,#10b981,#0891b2)">
+                <span class="hpc-emoji">🕶️</span>
+              </div>
+              <div class="hpc-info"><strong>Eclipse Shades</strong><span>$340</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-scroll">
+          <span>Scroll</span>
+          <div class="hero-scroll-line"></div>
+        </div>
+      </div>
+ 
+      <!-- Categories Strip -->
+      <div class="categories-strip">
+        <div class="categories-inner">
+          <button class="cat-pill active" data-category="all">All</button>
+          <button class="cat-pill" data-category="watches">Watches</button>
+          <button class="cat-pill" data-category="bags">Bags</button>
+          <button class="cat-pill" data-category="eyewear">Eyewear</button>
+          <button class="cat-pill" data-category="tech">Tech</button>
+          <button class="cat-pill" data-category="jewelry">Jewelry</button>
+          <button class="cat-pill" data-category="fragrance">Fragrance</button>
+        </div>
+      </div>
+ 
+      <!-- Marquee -->
+      <div class="marquee-section">
+        <div class="marquee-track">
+          <span>FREE WORLDWIDE SHIPPING</span><span>✦</span>
+          <span>LIFETIME WARRANTY</span><span>✦</span>
+          <span>AUTHENTICITY GUARANTEED</span><span>✦</span>
+          <span>EXCLUSIVE MEMBERS CLUB</span><span>✦</span>
+          <span>FREE WORLDWIDE SHIPPING</span><span>✦</span>
+          <span>LIFETIME WARRANTY</span><span>✦</span>
+          <span>AUTHENTICITY GUARANTEED</span><span>✦</span>
+          <span>EXCLUSIVE MEMBERS CLUB</span><span>✦</span>
+        </div>
+      </div>
+ 
+      <!-- Mini Product Grid on Home -->
+      <div class="home-products-section">
+        <div class="section-header">
+          <div class="section-tag">TRENDING NOW</div>
+          <h2 class="section-title">Bestsellers</h2>
+          <a href="#catalog" class="section-link" data-route="catalog">View All →</a>
+        </div>
+        <div class="mini-product-grid" id="homeProductGrid"></div>
+      </div>
+ 
+      <!-- Brand Story Section -->
+      <div class="brand-story">
+        <div class="brand-story-left">
+          <div class="brand-story-visual">
+            <div class="bs-shape bs-shape-1"></div>
+            <div class="bs-shape bs-shape-2"></div>
+            <div class="bs-quote">"Excellence is not a destination — it is a continuous journey."</div>
+          </div>
+        </div>
+        <div class="brand-story-right">
+          <div class="section-tag">OUR PHILOSOPHY</div>
+          <h2 class="section-title">Made to<br><em>Last Forever</em></h2>
+          <p>At LUXE, we believe every object you own should be a reflection of your values. We source only the finest materials from master craftspeople across the globe.</p>
+          <ul class="brand-features">
+            <li><span class="bf-icon">◈</span> Sustainably sourced materials</li>
+            <li><span class="bf-icon">◈</span> Artisan craftsmanship</li>
+            <li><span class="bf-icon">◈</span> 100% authenticity guarantee</li>
+            <li><span class="bf-icon">◈</span> Lifetime product support</li>
+          </ul>
+          <a href="#about" class="btn-outline" data-route="about">Our Story</a>
+        </div>
+      </div>
+ 
+      <!-- Newsletter Section -->
+      <div class="newsletter-section">
+        <div class="newsletter-bg">
+          <div class="nl-orb nl-orb-1"></div>
+          <div class="nl-orb nl-orb-2"></div>
+        </div>
+        <div class="newsletter-content">
+          <div class="section-tag light">STAY CONNECTED</div>
+          <h2 class="nl-title">Join the Inner Circle</h2>
+          <p class="nl-sub">Early access to new collections, exclusive events and private sales.</p>
+          <div class="nl-form">
+            <input type="email" class="nl-input" placeholder="your@email.com" id="nlEmail" />
+            <button class="nl-submit" id="nlSubmit">Subscribe</button>
+          </div>
+          <p class="nl-fine">No spam. Unsubscribe anytime. We respect your privacy.</p>
+        </div>
+      </div>
+ 
+    </section>
+ 
+    <!-- CATALOG PAGE -->
+    <section class="page page-catalog" id="page-catalog">
+      <div class="catalog-hero">
+        <div class="catalog-hero-bg"></div>
+        <div class="catalog-hero-content">
+          <div class="section-tag light">OUR COLLECTION</div>
+          <h1 class="catalog-title">The Full<br><em>Collection</em></h1>
+          <p>Meticulously curated from the world's finest artisans</p>
+        </div>
+      </div>
+ 
+      <div class="catalog-toolbar">
+        <div class="catalog-filters">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="watches">Watches</button>
+          <button class="filter-btn" data-filter="bags">Bags</button>
+          <button class="filter-btn" data-filter="eyewear">Eyewear</button>
+          <button class="filter-btn" data-filter="tech">Tech</button>
+          <button class="filter-btn" data-filter="jewelry">Jewelry</button>
+          <button class="filter-btn" data-filter="fragrance">Fragrance</button>
+        </div>
+        <div class="catalog-sort">
+          <select class="sort-select" id="sortSelect">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name A–Z</option>
+            <option value="rating">Top Rated</option>
+          </select>
+          <div class="view-toggle">
+            <button class="vt-btn active" id="gridView" aria-label="Grid view">⊞</button>
+            <button class="vt-btn" id="listView" aria-label="List view">☰</button>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="catalog-load-more">
+        <button class="btn-outline" id="loadMore">Load More Products</button>
+      </div>
+    </section>
+ 
+    <!-- FEATURED PAGE -->
+    <section class="page page-featured" id="page-featured">
+      <div class="featured-hero">
+        <div class="featured-hero-bg">
+          <div class="fh-orb fh-orb-1"></div>
+          <div class="fh-orb fh-orb-2"></div>
+          <div class="fh-particles" id="fhParticles"></div>
+        </div>
+        <div class="featured-hero-content">
+          <div class="section-tag light">EDITOR'S PICKS</div>
+          <h1 class="featured-title">Featured<br><em>Collection</em></h1>
+        </div>
+      </div>
+ 
+      <div class="featured-spotlight" id="featuredSpotlight"></div>
+ 
+      <div class="featured-grid-section">
+        <div class="section-header">
+          <div class="section-tag">ALSO FEATURED</div>
+          <h2 class="section-title">Hand-Picked Selections</h2>
+        </div>
+        <div class="featured-sub-grid" id="featuredSubGrid"></div>
+      </div>
+    </section>
+ 
+    <!-- ABOUT PAGE -->
+    <section class="page page-about" id="page-about">
+      <div class="about-hero">
+        <div class="about-hero-bg">
+          <div class="ah-orb ah-orb-1"></div>
+          <div class="ah-orb ah-orb-2"></div>
+        </div>
+        <div class="about-hero-content">
+          <div class="section-tag light">WHO WE ARE</div>
+          <h1 class="about-title">The LUXE<br><em>Story</em></h1>
+        </div>
+      </div>
+ 
+      <div class="about-content">
+        <div class="about-intro">
+          <p class="about-lead">Founded in 2010, LUXE began as a single vision: to make extraordinary craftsmanship accessible to those who truly appreciate it.</p>
+          <div class="about-divider">◆</div>
+          <p>From our flagship atelier in Milan to curated studios in Tokyo and New York, we have grown into the world's most trusted destination for premium lifestyle products — yet our founding ethos remains unchanged.</p>
+        </div>
+ 
+        <div class="about-milestones">
+          <div class="section-tag">OUR JOURNEY</div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+ 
+        <div class="about-values">
+          <div class="section-tag">WHAT WE STAND FOR</div>
+          <h2 class="section-title">Our Core Values</h2>
+          <div class="values-grid">
+            <div class="value-card vc-1">
+              <div class="vc-icon">◈</div>
+              <h3>Authenticity</h3>
+              <p>Every product is verified through a rigorous 47-point inspection process before reaching you.</p>
+            </div>
+            <div class="value-card vc-2">
+              <div class="vc-icon">✦</div>
+              <h3>Excellence</h3>
+              <p>We refuse to compromise. Only items that meet our exacting standards earn the LUXE seal.</p>
+            </div>
+            <div class="value-card vc-3">
+              <div class="vc-icon">⬡</div>
+              <h3>Sustainability</h3>
+              <p>We source responsibly, partner with ethical artisans, and offset 100% of our carbon footprint.</p>
+            </div>
+            <div class="value-card vc-4">
+              <div class="vc-icon">◉</div>
+              <h3>Community</h3>
+              <p>Our customers are more than buyers — they are a global community of discerning connoisseurs.</p>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="about-team">
+          <div class="section-tag">THE PEOPLE</div>
+          <h2 class="section-title">Meet the Team</h2>
+          <div class="team-grid" id="teamGrid"></div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- PRODUCT DETAIL PAGE -->
+    <section class="page page-detail" id="page-detail">
+      <div class="detail-container" id="detailContainer"></div>
+    </section>
+ 
+  </main>
+ 
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">LUXE</div>
+        <p class="footer-tagline">Where luxury meets purpose.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" aria-label="Twitter">TW</a>
+          <a href="#" class="social-link" aria-label="Pinterest">PT</a>
+          <a href="#" class="social-link" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#catalog" data-route="catalog">All Products</a>
+          <a href="#featured" data-route="featured">Featured</a>
+          <a href="#">New Arrivals</a>
+          <a href="#">Sale</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about" data-route="about">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Sustainability</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+ 
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+ 
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
